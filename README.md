@@ -30,11 +30,20 @@
 
 <p align="center">
   <a href="https://fruitslash-delta.vercel.app/">
-    <img src="assets/demo-gameplay.png" width="760" alt="Demonstração do Webcam Fruit Slash durante um corte com combo, partículas de suco e HUD" />
+    <img src="assets/demo.gif" width="320" alt="GIF de demonstração do Webcam Fruit Slash rodando no celular com rastreamento de mão pela webcam" />
   </a>
 </p>
 
-> Captura real do jogo em execução mostrando corte simultâneo de frutas, partículas de suco, metades em física de gravidade, **6 vidas**, pontuação, recorde salvo localmente e **COMBO x2**.
+<p align="center">
+  <em>Gameplay real no celular usando apenas a câmera frontal e o dedo indicador como lâmina (MediaPipe Hand Landmarker no navegador).</em>
+</p>
+
+<details>
+  <summary>Ver captura estática no desktop</summary>
+  <p align="center">
+    <img src="assets/demo-gameplay.png" width="680" alt="Captura do Webcam Fruit Slash no desktop durante um corte com combo, partículas de suco e HUD" />
+  </p>
+</details>
 
 ---
 
