@@ -14,14 +14,24 @@
   <img alt="MediaPipe" src="https://img.shields.io/badge/MediaPipe-Tasks%20Vision-00A8E8" />
   <img alt="Canvas 2D" src="https://img.shields.io/badge/HTML5-Canvas%202D-E34F26?logo=html5&logoColor=white" />
   <img alt="Web Audio API" src="https://img.shields.io/badge/Audio-Web%20Audio%20API-22c55e" />
+  <a href="https://fruitslash-delta.vercel.app/"><img alt="Demo Online" src="https://img.shields.io/badge/Demo%20Online-Jogar%20Agora-22c55e?style=flat&logo=vercel&logoColor=white" /></a>
 </p>
+
+<h3 align="center">
+  <a href="https://fruitslash-delta.vercel.app/">🎮 JOGAR AGORA — fruitslash-delta.vercel.app</a>
+</h3>
+
+> [!TIP]
+> **Teste direto no navegador (sem instalar nada):** acesse **[https://fruitslash-delta.vercel.app/](https://fruitslash-delta.vercel.app/)**, autorize a webcam e corte a melancia **CORTAR** para começar! Também funciona com **Mouse / Toque**.
 
 ---
 
 ## Demonstração
 
 <p align="center">
-  <img src="assets/demo-gameplay.png" width="760" alt="Demonstração do Webcam Fruit Slash durante um corte com combo, partículas de suco e HUD" />
+  <a href="https://fruitslash-delta.vercel.app/">
+    <img src="assets/demo-gameplay.png" width="760" alt="Demonstração do Webcam Fruit Slash durante um corte com combo, partículas de suco e HUD" />
+  </a>
 </p>
 
 > Captura real do jogo em execução mostrando corte simultâneo de frutas, partículas de suco, metades em física de gravidade, **6 vidas**, pontuação, recorde salvo localmente e **COMBO x2**.
