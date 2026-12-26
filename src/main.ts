@@ -56,11 +56,23 @@ enableCamBtn.addEventListener('click', async () => {
     engine.enterMenu();
   } catch (err) {
     setLoading(false);
-    const detail =
-      err instanceof Error ? err.message : 'Permissão negada ou erro ao carregar o modelo.';
-    showError(
-      `Não foi possível ativar a webcam (${detail}). Você pode tentar novamente ou usar o modo Mouse / Toque.`,
-    );
+    const name = err instanceof DOMException ? err.name : '';
+    let message: string;
+
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+      message =
+        'Permissão da câmera bloqueada. No celular, toque no ícone de cadeado / "AA" na barra de endereço → Permissões → Câmera → Permitir e recarregue a página. Se abriu pelo WhatsApp/Instagram, abra direto no Chrome ou Safari.';
+    } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+      message = 'Nenhuma câmera foi encontrada neste dispositivo.';
+    } else if (name === 'NotReadableError' || name === 'TrackStartError') {
+      message = 'A câmera parece estar em uso por outro app. Feche outros apps e tente novamente.';
+    } else {
+      const detail =
+        err instanceof Error ? err.message : 'erro desconhecido ao acessar a câmera';
+      message = `Não foi possível ativar a webcam (${detail}).`;
+    }
+
+    showError(`${message} Você também pode jogar no modo Mouse / Toque.`);
   }
 });
 

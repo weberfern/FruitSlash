@@ -46,15 +46,11 @@ export class HandTracker {
     }
 
     onProgress?.('Solicitando acesso à webcam...');
-    this.stream = await navigator.mediaDevices.getUserMedia({
-      video: {
-        facingMode: 'user',
-        width: { ideal: 640 },
-        height: { ideal: 480 },
-      },
-      audio: false,
-    });
+    this.stream = await this.openCameraStream();
 
+    this.video.setAttribute('playsinline', '');
+    this.video.setAttribute('webkit-playsinline', '');
+    this.video.muted = true;
     this.video.srcObject = this.stream;
     await this.video.play();
 
@@ -157,6 +153,39 @@ export class HandTracker {
     }
 
     return this.state;
+  }
+
+  private async openCameraStream(): Promise<MediaStream> {
+    const attempts: MediaStreamConstraints[] = [
+      {
+        video: {
+          facingMode: { ideal: 'user' },
+          width: { ideal: 640 },
+          height: { ideal: 480 },
+        },
+        audio: false,
+      },
+      { video: { facingMode: 'user' }, audio: false },
+      { video: true, audio: false },
+    ];
+
+    let lastError: unknown;
+    for (const constraints of attempts) {
+      try {
+        return await navigator.mediaDevices.getUserMedia(constraints);
+      } catch (err) {
+        lastError = err;
+        // Se o usuário negou permissão ou não está em contexto seguro, não adianta tentar de novo
+        const name = err instanceof DOMException ? err.name : '';
+        if (name === 'NotAllowedError' || name === 'SecurityError' || name === 'NotFoundError') {
+          throw err;
+        }
+      }
+    }
+
+    throw lastError instanceof Error
+      ? lastError
+      : new Error('Não foi possível abrir a câmera deste dispositivo.');
   }
 
   public dispose(): void {
