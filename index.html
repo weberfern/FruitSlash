@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Webcam Fruit Slash</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Elemento de vídeo oculto usado como fonte para o MediaPipe e preview no canvas -->
+      <video id="webcam" playsinline muted autoplay></video>
+
+      <!-- Canvas principal 100% viewport -->
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Botão discreto de som no canto superior direito -->
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Alternar som" title="Alternar som">
+        🔊
+      </button>
+
+      <!-- Overlay da tela inicial: IDLE / PERMISSION -->
+      <div id="permission-overlay" class="overlay">
+        <div class="card">
+          <div class="badge">Arcade • Visão Computacional</div>
+          <h1 class="title">Webcam <span>Fruit Slash</span></h1>
+          <p class="subtitle">
+            Use o seu <strong>dedo indicador</strong> na frente da webcam como uma lâmina.
+            Corte frutas, acumule combos e desvie das bombas!
+          </p>
+
+          <div class="actions">
+            <button id="enable-cam-btn" class="primary-btn" type="button">
+              Ativar Webcam e Jogar
+            </button>
+            <button id="mouse-mode-btn" class="secondary-btn" type="button">
+              Jogar com Mouse / Toque
+            </button>
+          </div>
+
+          <div id="status-area" class="status-area hidden" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="status-text">Carregando...</span>
+          </div>
+
+          <p id="error-text" class="error-text hidden" role="alert"></p>
+        </div>
+      </div>
+
+      <!-- Chip de aviso quando jogando com fallback de mouse/toque -->
+      <div id="input-badge" class="input-badge hidden">
+        Modo Mouse / Toque
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+# Cofre e templates
+.obsidian/
+docs/.obsidian/
+docs/09 - Templates/
+
+# Dependências e builds
+node_modules/
+venv/
+.venv/
+dist/
+build/
+.git/
+docs/.git/
+
+# Binários e assets pesados (Visão Computacional e Mídia)
+*.task
+*.wasm
+*.onnx
+*.tflite
+*.mp3
+*.wav
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.ico
+*.mp4
+*.webm
